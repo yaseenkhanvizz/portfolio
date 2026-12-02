@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tavrixo Learn | Yaseen Ahmad</title>
+  <meta name="description" content="Tavrixo Learn: a full Learning Management System with admin, instructor and student dashboards, course builder, quizzes, assignments, progress tracking and verifiable certificates. Built with Laravel and React.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    header { background: rgba(11,21,48,.96); box-shadow: 0 2px 16px rgba(0,0,0,.25); }
+    .phero { padding: 128px 0 70px; background: radial-gradient(800px 420px at 85% 0%, rgba(47,107,255,.35), transparent 60%), var(--navy); color: #fff; position: relative; overflow: hidden; }
+    .phero .wrap { position: relative; z-index: 1; }
+    .crumbs { font-size: 14px; color: #9fb0d8; margin-bottom: 18px; animation: riseIn .7s both; }
+    .crumbs a { color: #cdd6f0; }
+    .crumbs a:hover { color: #fff; }
+    .pill { display: inline-block; background: linear-gradient(135deg,#ff8a3d,#2f6bff); color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; animation: riseIn .7s .1s both; }
+    .phero h1 { font-size: 46px; line-height: 1.12; margin: 16px 0 12px; font-weight: 800; letter-spacing: -.02em; animation: riseIn .7s .2s both; }
+    .phero p { color: #b4c0e0; max-width: 640px; font-size: 17px; animation: riseIn .7s .3s both; }
+
+    .detail { padding: 60px 0 40px; }
+    .detail-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: start; }
+    .viewer { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 44px rgba(20,36,77,.12); }
+    .viewer .main { display: block; width: 100%; max-height: 520px; object-fit: contain; object-position: top; background: var(--alt); cursor: zoom-in; transition: opacity .25s; }
+    .viewer .zoom { position: absolute; right: 14px; top: 14px; background: rgba(11,21,48,.85); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; pointer-events: none; }
+    .thumbs { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .thumbbtn { width: 108px; height: 72px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .6; background: var(--alt); transition: opacity .2s, transform .2s, border-color .2s; }
+    .thumbbtn img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .thumbbtn:hover { opacity: 1; transform: translateY(-3px); }
+    .thumbbtn.on { opacity: 1; border-color: var(--blue); }
+
+    .side { position: sticky; top: 90px; }
+    .info { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 16px; padding: 8px 24px; box-shadow: 0 10px 30px rgba(20,36,77,.06); }
+    .info .row { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; }
+    .info .row:last-child { border: 0; }
+    .info small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
+    .info .tags span { font-size: 12.5px; }
+
+    .about-proj { padding: 10px 0 70px; }
+    .about-proj h2 { font-size: 28px; }
+    .about-proj .text { max-width: 860px; margin-top: 24px; }
+    .about-proj .text p { color: var(--muted); font-size: 16.5px; margin-bottom: 16px; }
+    .about-proj .text strong { color: var(--navy); }
+
+    .pn { background: var(--alt); padding: 50px 0; }
+    .pn .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
+    .pn a.nav-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; transition: transform .25s, box-shadow .25s; color: var(--navy); }
+    .pn a.nav-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20,36,77,.12); }
+    .pn a.nav-card small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-weight: 700; }
+    .pn a.nav-card b { font-size: 16.5px; }
+    .pn .next { text-align: right; }
+    .pn .all { text-align: center; }
+
+    .cta { background: radial-gradient(700px 400px at 90% 0%, rgba(47,107,255,.35), transparent 60%), var(--navy); color: #fff; text-align: center; padding: 70px 0; }
+    .cta h2 { color: #fff; font-size: 30px; }
+    .cta h2::after { margin: 12px auto 0; }
+    .cta p { color: #aebbdc; margin: 16px 0 26px; }
+
+    .lb { position: fixed; inset: 0; background: rgba(5,10,25,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 30px; cursor: zoom-out; }
+    .lb.open { display: flex; animation: fade .25s; }
+    .lb img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 960px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .phero h1 { font-size: 36px; }
+      .pn .wrap { grid-template-columns: 1fr; }
+      .pn .next { text-align: left; }
+    }
+    @media (max-width: 620px) {
+      nav { display: none; }
+      .phero { padding: 104px 0 50px; }
+      .phero h1 { font-size: 30px; }
+      .thumbbtn { width: 84px; height: 58px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bar"></div>
+  <header id="hdr">
+    <div class="wrap">
+      <a href="index.html" class="brand">Yaseen<b>.</b>Ahmad</a>
+      <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="phero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="wrap">
+        <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="index.html#projects">Projects</a> &nbsp;/&nbsp; Tavrixo Learn</div>
+        <span class="pill">Laravel &middot; React &middot; In development</span>
+        <h1>Tavrixo Learn</h1>
+        <p>A complete Learning Management System: courses, quizzes, assignments, progress tracking and certificates, with separate dashboards for admins, instructors and students.</p>
+      </div>
+    </section>
+
+    <section class="detail">
+      <div class="wrap detail-grid">
+        <div>
+          <div class="viewer">
+            <img class="main" id="main" src="assets/img/portfolio/tavrixo-learn/1.jpg" alt="Tavrixo Learn screenshot">
+            <span class="zoom">Click to enlarge</span>
+          </div>
+          <div class="thumbs"><button class="thumbbtn on" data-src="assets/img/portfolio/tavrixo-learn/1.jpg" aria-label="Screenshot 1"><img src="assets/img/portfolio/tavrixo-learn/1.jpg" alt="Tavrixo Learn screenshot 1" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/2.jpg" aria-label="Screenshot 2"><img src="assets/img/portfolio/tavrixo-learn/2.jpg" alt="Tavrixo Learn screenshot 2" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/3.jpg" aria-label="Screenshot 3"><img src="assets/img/portfolio/tavrixo-learn/3.jpg" alt="Tavrixo Learn screenshot 3" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/4.jpg" aria-label="Screenshot 4"><img src="assets/img/portfolio/tavrixo-learn/4.jpg" alt="Tavrixo Learn screenshot 4" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/5.jpg" aria-label="Screenshot 5"><img src="assets/img/portfolio/tavrixo-learn/5.jpg" alt="Tavrixo Learn screenshot 5" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/6.jpg" aria-label="Screenshot 6"><img src="assets/img/portfolio/tavrixo-learn/6.jpg" alt="Tavrixo Learn screenshot 6" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/7.jpg" aria-label="Screenshot 7"><img src="assets/img/portfolio/tavrixo-learn/7.jpg" alt="Tavrixo Learn screenshot 7" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/tavrixo-learn/8.jpg" aria-label="Screenshot 8"><img src="assets/img/portfolio/tavrixo-learn/8.jpg" alt="Tavrixo Learn screenshot 8" loading="lazy"></button></div>
+        </div>
+        <aside class="side">
+          <div class="info">
+            <div class="row"><small>Category</small><div>Learning Management System (LMS)</div></div>
+            <div class="row"><small>Status</small><div>In development &mdash; client project, no public link yet</div></div>
+            <div class="row"><small>Backend</small><div class="tags"><span>Laravel 13</span><span>PHP 8.3</span><span>MySQL</span><span>Fortify</span><span>Sanctum</span><span>Roles &amp; Permissions</span></div></div>
+            <div class="row"><small>Frontend</small><div class="tags"><span>React 19</span><span>TypeScript</span><span>Inertia.js</span><span>Tailwind CSS 4</span><span>shadcn/ui</span></div></div>
+            <div class="row"><small>Features &amp; Tools</small><div class="tags"><span>Tiptap editor</span><span>Recharts</span><span>Drag &amp; drop</span><span>PDF certificates</span><span>Activity log</span><span>Pest tests</span></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-proj">
+      <div class="wrap">
+        <div class="eyebrow">Overview</div>
+        <h2>About this project</h2>
+        <div class="text"><p><strong>Tavrixo Learn</strong> is a full-featured <strong>Learning Management System</strong> where administrators, instructors and students each get their own dashboard and can only do what their role allows &mdash; enforced on the server with policies, not just hidden buttons.</p><p><strong>Instructors</strong> build courses with a 4-step wizard: modules and lessons (text, video, PDF/documents, downloads, external links), quizzes and assignments, drag-and-drop ordering, and draft / published / archived states. They grade submissions with points and written feedback, post announcements and track every learner&rsquo;s progress.</p><p><strong>Students</strong> browse a searchable catalog, enroll, and learn in a lesson player with a curriculum sidebar, per-course progress and a &ldquo;continue learning&rdquo; shortcut. Quizzes (multiple choice and true/false) are graded automatically with attempt limits and result history; assignments accept text and file submissions with late flags; and on completion a <strong>PDF certificate</strong> with a unique code that anyone can verify online is issued.</p><p><strong>Admins</strong> manage users, roles, courses, categories and enrollments, review certificate requests, and monitor the platform with charts, enrollment and completion reports (CSV export) and a full activity log. Security includes two-factor authentication, passkeys, rate limiting and safe file uploads. The interface is responsive with light and dark themes.</p><p><em>Screenshots show the local development build with demo data.</em></p></div>
+      </div>
+    </section>
+
+    <section class="pn">
+      <div class="wrap">
+        <a class="nav-card" href="netwoor-ai.html"><small>← Previous project</small><b>Netwoor AI</b></a>
+        <a class="btn primary all" href="index.html#projects">All projects</a>
+        <a class="nav-card next" href="applicant-tracking-system.html"><small>Next project →</small><b>Applicant Tracking System</b></a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Like what you see?</h2>
+        <p>Let's build something great together.</p>
+        <a class="btn primary" href="index.html#contact">Get in Touch</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>&copy; <span id="y">2025</span> Yaseen Ahmad. All rights reserved.</footer>
+
+  <div class="lb" id="lb"><img id="lbimg" alt=""></div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var bar = document.getElementById("bar");
+    window.addEventListener("scroll", function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+    }, { passive: true });
+
+    /* Gallery */
+    var main = document.getElementById("main");
+    document.querySelectorAll(".thumbbtn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".thumbbtn").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        main.style.opacity = 0;
+        setTimeout(function () { main.src = b.dataset.src; main.style.opacity = 1; }, 180);
+      });
+    });
+    var lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+    main.addEventListener("click", function () { lbimg.src = main.src; lb.classList.add("open"); });
+    lb.addEventListener("click", function () { lb.classList.remove("open"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
+
+    /* Scroll reveal */
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target; io.unobserve(el); el.classList.add("in");
+          setTimeout(function () { el.classList.remove("reveal", "in"); el.style.removeProperty("--d"); }, 1200);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".viewer, .thumbs, .info, .about-proj .eyebrow, .about-proj h2, .about-proj .text, .nav-card, .cta .wrap > *").forEach(function (el, i) {
+        el.classList.add("reveal"); el.style.setProperty("--d", ((i % 3) * 0.1) + "s"); io.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>
