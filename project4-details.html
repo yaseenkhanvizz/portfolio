@@ -1,189 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Portfolio Details - HRMS</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRMS | Yaseen Ahmad</title>
+  <meta name="description" content="HR management with attendance, payroll, invoicing, expenses and reporting.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    header { background: rgba(11,21,48,.96); box-shadow: 0 2px 16px rgba(0,0,0,.25); }
+    .phero { padding: 128px 0 70px; background: radial-gradient(800px 420px at 85% 0%, rgba(47,107,255,.35), transparent 60%), var(--navy); color: #fff; position: relative; overflow: hidden; }
+    .phero .wrap { position: relative; z-index: 1; }
+    .crumbs { font-size: 14px; color: #9fb0d8; margin-bottom: 18px; animation: riseIn .7s both; }
+    .crumbs a { color: #cdd6f0; }
+    .crumbs a:hover { color: #fff; }
+    .pill { display: inline-block; background: linear-gradient(135deg,#8b5cf6,#2f6bff); color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; animation: riseIn .7s .1s both; }
+    .phero h1 { font-size: 46px; line-height: 1.12; margin: 16px 0 12px; font-weight: 800; letter-spacing: -.02em; animation: riseIn .7s .2s both; }
+    .phero p { color: #b4c0e0; max-width: 640px; font-size: 17px; animation: riseIn .7s .3s both; }
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.jpg" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    .detail { padding: 60px 0 40px; }
+    .detail-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: start; }
+    .viewer { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 44px rgba(20,36,77,.12); }
+    .viewer .main { display: block; width: 100%; max-height: 520px; object-fit: contain; object-position: top; background: var(--alt); cursor: zoom-in; transition: opacity .25s; }
+    .viewer .zoom { position: absolute; right: 14px; top: 14px; background: rgba(11,21,48,.85); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; pointer-events: none; }
+    .thumbs { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .thumbbtn { width: 108px; height: 72px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .6; background: var(--alt); transition: opacity .2s, transform .2s, border-color .2s; }
+    .thumbbtn img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .thumbbtn:hover { opacity: 1; transform: translateY(-3px); }
+    .thumbbtn.on { opacity: 1; border-color: var(--blue); }
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    .side { position: sticky; top: 90px; }
+    .info { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 16px; padding: 8px 24px; box-shadow: 0 10px 30px rgba(20,36,77,.06); }
+    .info .row { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; }
+    .info .row:last-child { border: 0; }
+    .info small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
+    .info .tags span { font-size: 12.5px; }
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    .about-proj { padding: 10px 0 70px; }
+    .about-proj h2 { font-size: 28px; }
+    .about-proj .text { max-width: 860px; margin-top: 24px; }
+    .about-proj .text p { color: var(--muted); font-size: 16.5px; margin-bottom: 16px; }
+    .about-proj .text strong { color: var(--navy); }
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+    .pn { background: var(--alt); padding: 50px 0; }
+    .pn .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
+    .pn a.nav-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; transition: transform .25s, box-shadow .25s; color: var(--navy); }
+    .pn a.nav-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20,36,77,.12); }
+    .pn a.nav-card small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-weight: 700; }
+    .pn a.nav-card b { font-size: 16.5px; }
+    .pn .next { text-align: right; }
+    .pn .all { text-align: center; }
 
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+    .cta { background: radial-gradient(700px 400px at 90% 0%, rgba(47,107,255,.35), transparent 60%), var(--navy); color: #fff; text-align: center; padding: 70px 0; }
+    .cta h2 { color: #fff; font-size: 30px; }
+    .cta h2::after { margin: 12px auto 0; }
+    .cta p { color: #aebbdc; margin: 16px 0 26px; }
+
+    .lb { position: fixed; inset: 0; background: rgba(5,10,25,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 30px; cursor: zoom-out; }
+    .lb.open { display: flex; animation: fade .25s; }
+    .lb img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 960px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .phero h1 { font-size: 36px; }
+      .pn .wrap { grid-template-columns: 1fr; }
+      .pn .next { text-align: left; }
+    }
+    @media (max-width: 620px) {
+      nav { display: none; }
+      .phero { padding: 104px 0 50px; }
+      .phero h1 { font-size: 30px; }
+      .thumbbtn { width: 84px; height: 58px; }
+    }
+  </style>
 </head>
+<body>
 
-<body class="portfolio-details-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/my-profile-img.jpg" alt="" class="img-fluid rounded-circle">
+  <div id="bar"></div>
+  <header id="hdr">
+    <div class="wrap">
+      <a href="index.html" class="brand">Yaseen<b>.</b>Ahmad</a>
+      <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
     </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <!-- Uncomment the line below if you also wish to use an image logo -->
-      <!-- <img src="assets/img/logo.png" alt=""> -->
-      <h1 class="sitename">Yaseen Ahmad</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://www.facebook.com/yaseenahmad.khan.56?mibextid=ZbWKwL" class="facebook"><i
-        class="bi bi-facebook"></i></a>
-    <a href="https://www.linkedin.com/in/yaseen-ahmad-798874269/" class="linkedin"><i class="bi bi-linkedin"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="index.html"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="index.html#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="index.html#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-        <li><a href="index.html#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <li><a href="index.html#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
-        <li><a href="index.html#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-      </ul>
-    </nav>
-
   </header>
 
-  <main class="main">
+  <main>
 
-    <!-- Page Title -->
-    <div class="page-title dark-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Portfolio Details</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Portfolio Details</li>
-          </ol>
-        </nav>
+    <section class="phero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="wrap">
+        <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="index.html#projects">Projects</a> &nbsp;/&nbsp; HRMS</div>
+        <span class="pill">Core PHP</span>
+        <h1>HRMS</h1>
+        <p>HR management with attendance, payroll, invoicing, expenses and reporting.</p>
       </div>
-    </div><!-- End Page Title -->
+    </section>
 
-    <!-- Portfolio Details Section -->
-    <section id="portfolio-details" class="portfolio-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper init-swiper">
-
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 5000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  }
-                }
-              </script>
-
-              <div class="swiper-wrapper align-items-center">
-
-                <div class="swiper-slide">
-                  <img src="assets/img/portfolio/hrms/1.jpg" alt="">
-                </div>
-
-                <div class="swiper-slide">
-                  <img src="assets/img/portfolio/hrms/2.jpg" alt="">
-                </div>
-
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
+    <section class="detail">
+      <div class="wrap detail-grid">
+        <div>
+          <div class="viewer">
+            <img class="main" id="main" src="assets/img/portfolio/hrms/1.jpg" alt="HRMS screenshot">
+            <span class="zoom">Click to enlarge</span>
           </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
-              <h3>Project Information</h3>
-              <ul>
-                <li><strong>Category:</strong> Web Development</li>
-                <li><strong>Tools:</strong> HTML, CSS, Bootstrap 4, JavaScript, jQuery, AJAX, MySQL, PHP</li>
-                <li><strong>Platform Built With:</strong> PHP core</li>
-                <li><strong>Project URL:</strong> <a href="#" title="Project URL">Company Project (details not available)</a></li>
-              </ul>
-            </div>
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>HRMS</h2>
-              <p>
-                The HRMS (Human Resource Management System) is a robust platform designed to streamline human resource processes within organizations. This system features an integrated attendance management module that allows for real-time tracking of employee attendance, leaves, and overall productivity. Developed using PHP, the HRMS offers an intuitive interface for both administrators and employees, facilitating easy access to vital HR information. Key functionalities include automated reporting, performance evaluations, and workflow optimization to enhance efficiency in managing human resources. This comprehensive solution supports organizations in optimizing their HR operations and ensuring compliance with labor regulations.
-              </p>
-            </div>
-          </div>
-
+          <div class="thumbs"><button class="thumbbtn on" data-src="assets/img/portfolio/hrms/1.jpg" aria-label="Screenshot 1"><img src="assets/img/portfolio/hrms/1.jpg" alt="HRMS screenshot 1" loading="lazy"></button><button class="thumbbtn" data-src="assets/img/portfolio/hrms/2.jpg" aria-label="Screenshot 2"><img src="assets/img/portfolio/hrms/2.jpg" alt="HRMS screenshot 2" loading="lazy"></button></div>
         </div>
-
+        <aside class="side">
+          <div class="info">
+            <div class="row"><small>Category</small><div>Web Development</div></div><div class="row"><small>Tools</small><div class="tags"><span>HTML</span><span>CSS</span><span>Bootstrap 4</span><span>JavaScript</span><span>jQuery</span><span>AJAX</span><span>MySQL</span><span>PHP</span></div></div><div class="row"><small>Built with</small><div>PHP core</div></div><div class="row"><small>Project URL</small><div>Company project &mdash; private, details not public</div></div>
+          </div>
+        </aside>
       </div>
+    </section>
 
-    </section><!-- /Portfolio Details Section -->
+    <section class="about-proj">
+      <div class="wrap">
+        <div class="eyebrow">Overview</div>
+        <h2>About this project</h2>
+        <div class="text"><p> The HRMS (Human Resource Management System) is a robust platform designed to streamline human resource processes within organizations. This system features an integrated attendance management module that allows for real-time tracking of employee attendance, leaves, and overall productivity. Developed using PHP, the HRMS offers an intuitive interface for both administrators and employees, facilitating easy access to vital HR information. Key functionalities include automated reporting, performance evaluations, and workflow optimization to enhance efficiency in managing human resources. This comprehensive solution supports organizations in optimizing their HR operations and ensuring compliance with labor regulations. </p></div>
+      </div>
+    </section>
+
+    <section class="pn">
+      <div class="wrap">
+        <a class="nav-card" href="project3-details.html"><small>← Previous project</small><b>Loan Management System</b></a>
+        <a class="btn primary all" href="index.html#projects">All projects</a>
+        <a class="nav-card next" href="project5-details.html"><small>Next project →</small><b>Stardom UK</b></a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Like what you see?</h2>
+        <p>Let's build something great together.</p>
+        <a class="btn primary" href="index.html#contact">Get in Touch</a>
+      </div>
+    </section>
 
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
+  <footer>&copy; <span id="y">2025</span> Yaseen Ahmad. All rights reserved.</footer>
 
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">2024</strong> <span>All Rights Reserved</span>
-        </p>
-      </div>
-    </div>
+  <div class="lb" id="lb"><img id="lbimg" alt=""></div>
 
-  </footer>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var bar = document.getElementById("bar");
+    window.addEventListener("scroll", function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+    }, { passive: true });
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    /* Gallery */
+    var main = document.getElementById("main");
+    document.querySelectorAll(".thumbbtn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".thumbbtn").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        main.style.opacity = 0;
+        setTimeout(function () { main.src = b.dataset.src; main.style.opacity = 1; }, 180);
+      });
+    });
+    var lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+    main.addEventListener("click", function () { lbimg.src = main.src; lb.classList.add("open"); });
+    lb.addEventListener("click", function () { lb.classList.remove("open"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+    /* Scroll reveal */
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target; io.unobserve(el); el.classList.add("in");
+          setTimeout(function () { el.classList.remove("reveal", "in"); el.style.removeProperty("--d"); }, 1200);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".viewer, .thumbs, .info, .about-proj .eyebrow, .about-proj h2, .about-proj .text, .nav-card, .cta .wrap > *").forEach(function (el, i) {
+        el.classList.add("reveal"); el.style.setProperty("--d", ((i % 3) * 0.1) + "s"); io.observe(el);
+      });
+    }
+  </script>
 </body>
-
 </html>
