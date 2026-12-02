@@ -1,0 +1,105 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/project1-details.html",
+      "destination": "/applicant-tracking-system",
+      "permanent": true
+    },
+    {
+      "source": "/project1-details",
+      "destination": "/applicant-tracking-system",
+      "permanent": true
+    },
+    {
+      "source": "/project2-details.html",
+      "destination": "/safety-survey",
+      "permanent": true
+    },
+    {
+      "source": "/project2-details",
+      "destination": "/safety-survey",
+      "permanent": true
+    },
+    {
+      "source": "/project3-details.html",
+      "destination": "/loan-management-system",
+      "permanent": true
+    },
+    {
+      "source": "/project3-details",
+      "destination": "/loan-management-system",
+      "permanent": true
+    },
+    {
+      "source": "/project4-details.html",
+      "destination": "/hrms",
+      "permanent": true
+    },
+    {
+      "source": "/project4-details",
+      "destination": "/hrms",
+      "permanent": true
+    },
+    {
+      "source": "/project5-details.html",
+      "destination": "/stardom-uk",
+      "permanent": true
+    },
+    {
+      "source": "/project5-details",
+      "destination": "/stardom-uk",
+      "permanent": true
+    },
+    {
+      "source": "/project6-details.html",
+      "destination": "/mindsightleader",
+      "permanent": true
+    },
+    {
+      "source": "/project6-details",
+      "destination": "/mindsightleader",
+      "permanent": true
+    },
+    {
+      "source": "/project7-details.html",
+      "destination": "/london-school-management-system",
+      "permanent": true
+    },
+    {
+      "source": "/project7-details",
+      "destination": "/london-school-management-system",
+      "permanent": true
+    },
+    {
+      "source": "/project8-details.html",
+      "destination": "/school-fee-receipt-system",
+      "permanent": true
+    },
+    {
+      "source": "/project8-details",
+      "destination": "/school-fee-receipt-system",
+      "permanent": true
+    },
+    {
+      "source": "/project9-details.html",
+      "destination": "/toursbayt",
+      "permanent": true
+    },
+    {
+      "source": "/project9-details",
+      "destination": "/toursbayt",
+      "permanent": true
+    },
+    {
+      "source": "/project10-details.html",
+      "destination": "/netwoor-ai",
+      "permanent": true
+    },
+    {
+      "source": "/project10-details",
+      "destination": "/netwoor-ai",
+      "permanent": true
+    }
+  ]
+}
